@@ -1,0 +1,108 @@
+/* ---------- Theme ---------- */
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2a24;--mut:#6b7a72;--acc:#1f8a5b;--acc2:#e8f3ed;--line:#e3e8e4}
+@media(prefers-color-scheme:dark){:root{--bg:#121714;--card:#1a221d;--ink:#e8efe9;--mut:#93a39a;--acc:#4cc58b;--acc2:#1f3328;--line:#2a352e}}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;max-width:1040px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+body>.card{min-width:0}
+.row>div{min-width:0}
+h1{font-size:22px;margin:4px 0 12px}
+h2{font-size:15px;margin:0 0 10px;color:var(--mut);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select{width:100%;min-width:0;min-height:44px;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 16px;min-height:44px;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
+button.g{background:var(--acc2);color:var(--acc)}
+button.x{background:none;color:var(--mut);padding:2px 8px}
+textarea{width:100%;height:70px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px;font:12px monospace}
+
+/* ---------- Stats and history ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--acc)}
+.stats span{font-size:12px;color:var(--mut)}
+.item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.item:first-of-type{border-top:0}
+
+/* ---------- First-visit setup toggle ---------- */
+[hidden]{display:none!important}
+body.nop .card:not(#setup):not(#acct){display:none}
+body:not(.nop) #setup{display:none}
+
+/* ---------- Profile banner ---------- */
+#hdr{background:var(--acc2);display:flex;justify-content:space-between;align-items:center;gap:10px}
+#hdr .nm{font-size:20px;font-weight:700}
+#hdr .sub{font-size:13px;color:var(--mut)}
+#hdr .bmi{text-align:right}
+#hdr .bmi b{font-size:26px;color:var(--acc);display:block;line-height:1}
+#hdr .cls{font-size:13px;font-weight:700}
+
+/* ---------- 7-day chart ---------- */
+.bar{display:flex;gap:clamp(4px,1.5vw,12px);align-items:stretch;height:clamp(110px,24vw,170px)}
+.bar div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:clamp(11px,2.8vw,13px);color:var(--mut)}
+.bar i{display:block;flex:none;height:calc((100% - 36px)*var(--p,0));background:var(--acc);border-radius:5px 5px 0 0;min-height:2px;margin-bottom:3px}
+
+/* ---------- Responsive tweaks ---------- */
+.item span{min-width:0;overflow-wrap:anywhere}
+.item button{min-height:44px;min-width:44px;flex:none}
+#hdr{flex-wrap:wrap}
+#hdr .nm{font-size:clamp(20px,5.5vw,26px);overflow-wrap:anywhere}
+#hdr .bmi b{font-size:clamp(26px,8vw,38px)}
+.stats b{font-size:clamp(20px,5.5vw,30px)}
+textarea{min-height:90px;resize:vertical}
+@media(max-width:359px){.row{grid-template-columns:1fr}.row>*{grid-column:auto!important}.stats span{font-size:11px}}
+@media(min-width:760px){
+  body{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start;padding-top:24px}
+  body>.card:nth-child(-n+3){grid-column:1/-1}
+  #setup{justify-self:center;width:100%;max-width:560px}
+  .card{padding:18px}
+}
+@media(min-width:1100px){body{padding-top:32px}}
+
+/* ---------- Workout suggestion ---------- */
+#sugb .meta{color:var(--acc);font-weight:700;font-size:13px}
+#sugb h3{margin:2px 0 4px;font-size:18px}
+#sugb p{margin:6px 0;font-size:14px}
+#sugb .meta2{color:var(--mut);font-size:12px;margin:10px 0 0}
+#sugb .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- Nutrition and meal plan ---------- */
+#nb .note{margin:0 0 10px;font-size:14px}
+#nb .btns{display:flex;gap:8px;flex-wrap:wrap}
+#nb .big{font-size:clamp(28px,8vw,40px);font-weight:800;color:var(--acc);line-height:1.1}
+#nb .big small{font-size:14px;color:var(--mut);font-weight:600}
+#nb .sub{font-size:13px;color:var(--mut);margin-top:2px}
+#nb .lb{display:block;margin-top:12px}
+#nb select{width:auto;max-width:100%}
+#nb .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:14px 0}
+#nb .chip{background:var(--acc2);border-radius:10px;padding:8px 6px;text-align:center}
+#nb .chip b{display:block;font-size:17px;color:var(--acc)}
+#nb .chip span{font-size:11px;color:var(--mut)}
+#nb .tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-top:6px}
+#nb .tabs button{flex:1 0 auto;padding:8px 12px}
+#nb .meal{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+#nb .meal .ic{font-size:22px;flex:none}
+#nb .meal .tx{min-width:0;flex:1;font-size:14px}
+#nb .meal .tx b{display:block;font-size:13px;color:var(--mut)}
+#nb .meal small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+#nb .meal .kc{flex:none;text-align:right;white-space:nowrap;font-weight:700;color:var(--acc);font-size:14px}
+#nb .tot{font-size:13px;font-weight:700;margin:8px 0 0}
+#nb .tips{font-size:13px;color:var(--mut);padding-left:18px;margin:10px 0 0}
+#nb .tips li{margin-bottom:4px}
+@media(min-width:760px){#nut{grid-column:1/-1}}
+
+/* ---------- Account and sync ---------- */
+#ab .f{display:grid;gap:10px;max-width:420px}
+#ab .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#ab .sub{font-size:13px;color:var(--mut);margin:0 0 10px}
+#ab .who{font-weight:700;margin:0 0 2px;overflow-wrap:anywhere}
+#ab .err{color:#c0392b;font-size:13px;margin:8px 0 0;min-height:1em}
+@media(min-width:760px){
+  #acct{grid-column:1/-1}
+  body.nop #acct{justify-self:center;width:100%;max-width:560px}
+}
+
+/* ---------- Motion ---------- */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
